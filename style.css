@@ -11,7 +11,7 @@
 }
 
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: 'Proxima Nova', 'Montserrat', 'Avenir Next', 'Segoe UI', sans-serif;
   background: #e0f7ff;           /* light sky blue */
   color: #1a3a4a;
   min-height: 100vh;
@@ -44,6 +44,12 @@ body {
   box-shadow: 0 8px 32px rgba(0, 140, 210, 0.18);
   text-align: center;
   animation: fadeIn 0.4s ease;
+}
+
+.cw-logo {
+  width: 210px;
+  max-width: 62%;
+  margin-bottom: 16px;
 }
 
 @keyframes fadeIn {
@@ -82,6 +88,46 @@ body {
   color: #5a4000;
   margin-bottom: 32px;
   text-align: left;
+}
+
+.difficulty-panel {
+  margin-bottom: 22px;
+}
+
+.difficulty-label {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #1f4f66;
+  margin-bottom: 10px;
+}
+
+.difficulty-options {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.difficulty-btn {
+  border: 2px solid #86c9e8;
+  background: #f4fbff;
+  color: #1a3a4a;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.12s, border-color 0.12s, background-color 0.12s;
+}
+
+.difficulty-btn:hover {
+  transform: translateY(-2px);
+  border-color: #0077c2;
+}
+
+.difficulty-btn.selected {
+  border-color: #0077c2;
+  background: #d8f0ff;
+  box-shadow: 0 4px 12px rgba(0, 119, 194, 0.2);
 }
 
 /* ---------- Buttons ---------- */
@@ -146,7 +192,7 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  flex: 1;
+  flex: 1 1 140px;
 }
 
 .hud-label {
@@ -202,6 +248,30 @@ body {
   padding-top: 70px;  /* offset for fixed HUD */
   position: relative;
   overflow: hidden;
+}
+
+#obstacle-layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 24px;
+  height: 90px;
+  pointer-events: none;
+  z-index: 25;
+}
+
+.obstacle {
+  position: absolute;
+  bottom: 0;
+  width: 42px;
+  height: 34px;
+  border-radius: 10px 10px 8px 8px;
+  background: linear-gradient(180deg, #6f7f8a 0%, #4f5a61 100%);
+  border: 2px solid #394247;
+  box-shadow:
+    8px -5px 0 -2px #7f8f99,
+    18px -7px 0 -3px #67747c,
+    28px -4px 0 -2px #73818a;
 }
 
 /* ---------- Ground / scrolling path ---------- */
@@ -505,12 +575,70 @@ body {
   min-height: 3rem;
 }
 
+#charity-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 260;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.92);
+  border-top: 2px solid #ffd740;
+  box-shadow: 0 -2px 10px rgba(16, 45, 62, 0.12);
+  backdrop-filter: blur(4px);
+}
+
+.footer-copy {
+  color: #1f4f66;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+#charity-footer a {
+  color: #0077c2;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+#charity-footer a:hover {
+  color: #005a9e;
+  border-color: #005a9e;
+}
+
 /* ---------- Responsive tweaks ---------- */
 @media (max-width: 480px) {
   .screen-content {
-    padding: 32px 24px;
+    padding: 28px 20px;
+    margin-bottom: 56px;
   }
   .game-title { font-size: 2.2rem; }
   #hud { flex-wrap: wrap; gap: 10px; }
+  .hud-item {
+    flex: 1 1 120px;
+  }
+  .difficulty-options {
+    flex-wrap: wrap;
+  }
   #water-bar-container { width: 110px; }
+  .cw-logo {
+    width: 170px;
+    max-width: 70%;
+    margin-bottom: 12px;
+  }
+  #charity-footer {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding: 8px 12px;
+  }
+  .footer-copy,
+  #charity-footer a {
+    font-size: 0.82rem;
+  }
 }

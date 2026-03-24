@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Water Run: Bucket Balance Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -11,6 +14,7 @@
   <!-- ========== START SCREEN ========== -->
   <div id="start-screen" class="screen active">
     <div class="screen-content">
+      <img class="cw-logo" src="images/charity_water_logo-removebg-preview.png" alt="charity: water logo" />
       <h1 class="game-title">💧 Water Run</h1>
       <h2 class="game-subtitle">Bucket Balance Game</h2>
       <p class="instructions">
@@ -21,6 +25,16 @@
       <div class="tip-box">
         💡 <em>Tip: Gentle taps keep the water steady. Big tilts spill fast!</em>
       </div>
+
+      <div class="difficulty-panel" role="group" aria-label="Choose difficulty">
+        <p class="difficulty-label">Choose Difficulty:</p>
+        <div class="difficulty-options">
+          <button class="difficulty-btn" data-difficulty="easy" aria-pressed="false">Easy</button>
+          <button class="difficulty-btn selected" data-difficulty="normal" aria-pressed="true">Normal</button>
+          <button class="difficulty-btn" data-difficulty="hard" aria-pressed="false">Hard</button>
+        </div>
+      </div>
+
       <button id="start-btn" class="btn btn-primary">▶ Start Walking!</button>
     </div>
   </div>
@@ -45,11 +59,26 @@
         <span class="hud-label">⚡ Speed</span>
         <span id="speed-display" class="hud-value">1.0x</span>
       </div>
+      <div class="hud-item">
+        <span class="hud-label">🎯 Goal</span>
+        <span id="goal-display" class="hud-value">120 m</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">⏱ Time</span>
+        <span id="time-display" class="hud-value">75s</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">🏁 Mode</span>
+        <span id="difficulty-display" class="hud-value">Normal</span>
+      </div>
       <button id="reset-btn" class="btn btn-secondary">↺ Reset</button>
     </div>
 
     <!-- Game World -->
     <div id="game-world">
+
+      <!-- Dynamic obstacles layer -->
+      <div id="obstacle-layer"></div>
 
       <!-- Scrolling ground track -->
       <div id="ground">
@@ -114,13 +143,19 @@
   <!-- ========== GAME OVER SCREEN ========== -->
   <div id="gameover-screen" class="screen">
     <div class="screen-content">
-      <h1 class="gameover-title">💧 Water Gone!</h1>
+      <h1 id="gameover-title" class="gameover-title">💧 Water Gone!</h1>
       <p id="gameover-distance" class="gameover-stat"></p>
       <p id="gameover-message" class="gameover-message"></p>
       <button id="play-again-btn" class="btn btn-primary">▶ Play Again</button>
       <a id="learn-more-btn" class="btn btn-charity" href="https://www.charitywater.org/" target="_blank" rel="noopener noreferrer">💧 Learn more at charity: water</a>
     </div>
   </div>
+
+  <footer id="charity-footer" aria-label="charity water links">
+    <p class="footer-copy">Support clean water projects:</p>
+    <a href="https://www.charitywater.org/" target="_blank" rel="noopener noreferrer">Official Site</a>
+    <a href="https://www.charitywater.org/donate" target="_blank" rel="noopener noreferrer">Donate</a>
+  </footer>
 
   <script src="game.js"></script>
 </body>
